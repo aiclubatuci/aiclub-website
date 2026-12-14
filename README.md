@@ -9,7 +9,15 @@ npm install
 npm run dev
 ```
 
-The newsletter form writes to Google Sheets. Add these to `.env.local`:
+Add these to `.env.local`:
+
+**Neon Auth + database** (passport / sign-in):
+
+- `NEON_AUTH_BASE_URL` — Auth URL from Neon Console (Settings → Better Auth)
+- `NEON_AUTH_COOKIE_SECRET` — ≥32 characters (`openssl rand -base64 32`)
+- `DATABASE_URL` — pooled Neon Postgres connection string
+
+**Newsletter** (Google Sheets):
 
 - `GOOGLE_SERVICE_ACCOUNT_EMAIL`
 - `GOOGLE_PRIVATE_KEY`

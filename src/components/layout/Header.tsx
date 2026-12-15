@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import AuthNav from "@/components/auth/AuthNav";
 
 export default function Header() {
   const [indicatorStyle, setIndicatorStyle] = useState({
@@ -183,6 +184,8 @@ export default function Header() {
           ))}
         </div>
 
+        <AuthNav className="absolute right-12 sm:right-14 md:right-8 lg:right-10 z-10 hidden md:inline-flex items-center text-xs sm:text-sm text-gray-300 hover:text-white transition-colors" />
+
         <button
           type="button"
           className="absolute right-4 sm:right-6 md:hidden z-20 flex items-center justify-center p-2"
@@ -255,6 +258,10 @@ export default function Header() {
                   {link.name}
                 </Link>
               ))}
+              <AuthNav
+                onNavigate={() => setIsMenuOpen(false)}
+                className="px-4 py-3 rounded-xl text-sm text-left text-gray-300 hover:text-white transition-colors duration-300"
+              />
             </motion.nav>
           </>
         )}

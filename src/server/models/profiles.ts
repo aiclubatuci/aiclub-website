@@ -49,6 +49,19 @@ export async function findProfileByUcinetid(
   return row ? mapProfile(row) : null;
 }
 
+/** Google profile photo stored on neon_auth."user". */
+export async function findUserImage(userId: string): Promise<string | null> {
+  const sql = getDb();
+  const rows = (await sql`
+    SELECT image
+    FROM neon_auth."user"
+    WHERE id = ${userId}
+    LIMIT 1
+  `) as Array<{ image: string | null }>;
+
+  return rows[0]?.image ?? null;
+}
+
 /** Create profile row when a neon_auth user first hits the app. */
 export async function ensureProfile(input: {
   userId: string;

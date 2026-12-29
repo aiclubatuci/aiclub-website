@@ -109,11 +109,11 @@ export default function IdentityLeaf({
           <dt className={`${fieldLabel} mt-[13px] spread:mt-6`}>
             MEMBERSHIP STATUS
           </dt>
-          <dd className="mt-[3px] flex h-[22px] w-[98px] items-start gap-1 rounded-full border border-passport-accent/45 bg-passport-accent/10 pt-[3px] pl-1.5 text-passport-accent spread:mt-[5px]">
+          <dd className="mt-[3px] inline-flex h-[22px] w-[98px] items-center justify-center gap-1 rounded-full border border-passport-accent/45 bg-passport-accent/10 text-passport-accent spread:mt-[5px]">
             <span className="relative size-[13px] shrink-0 overflow-clip">
               <Artwork asset={assets.check} />
             </span>
-            <span className="text-[10px] leading-3 font-medium whitespace-nowrap text-passport-accent-light">
+            <span className="text-[10px] leading-none font-medium whitespace-nowrap text-passport-accent-light">
               Active member
             </span>
           </dd>

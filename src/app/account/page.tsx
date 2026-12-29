@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import PassportBooklet from "@/components/passport/PassportBooklet";
@@ -57,6 +58,14 @@ async function AccountDetails() {
         <p className="text-sm text-gray-400">
           This page is only available when you are signed in.
         </p>
+        {user.isOfficer ? (
+          <Link
+            href="/officer"
+            className="text-sm text-[#4a8fd4] underline-offset-4 hover:underline"
+          >
+            Officer tools
+          </Link>
+        ) : null}
       </div>
       <PassportBooklet passport={passport} />
     </div>

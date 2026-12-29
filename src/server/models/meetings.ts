@@ -67,17 +67,107 @@ export async function listMeetingsByTerm(
   return rows.map(mapMeeting);
 }
 
+export async function listMeetings(options?: {
+  termId?: string | null;
+}): Promise<Meeting[]> {
+  const sql = getDb();
+  const termId = options?.termId ?? null;
+  const rows = (await sql`
+    SELECT *
+    FROM public.meetings
+    WHERE (${termId}::text IS NULL OR term_id = ${termId}::text)
+    ORDER BY starts_at ASC
+  `) as MeetingRow[];
+
+  return rows.map(mapMeeting);
+}
+
 export async function createMeeting(
-  _input: Omit<Meeting, "id" | "createdAt" | "updatedAt">,
+  input: Omit<Meeting, "id" | "createdAt" | "updatedAt">,
 ): Promise<Meeting> {
-  throw new Error("meetings.createMeeting is not implemented.");
+  const sql = getDb();
+  const rows = (await sql`
+    INSERT INTO public.meetings (
+      term_id,
+      title,
+      tag,
+      starts_at,
+      ends_at,
+      location,
+      description,
+      flyer_url,
+      stamp_image_url,
+      on_passport,
+      created_by
+    )
+    VALUES (
+      ${input.termId},
+      ${input.title},
+      ${input.tag},
+      ${input.startsAt.toISOString()},
+      ${input.endsAt.toISOString()},
+      ${input.location},
+      ${input.description},
+      ${input.flyerUrl},
+      ${input.stampImageUrl},
+      ${input.onPassport},
+      ${input.createdBy}
+    )
+    RETURNING *
+  `) as MeetingRow[];
+
+  const row = rows[0];
+  if (!row) {
+    throw new Error("Failed to create meeting.");
+  }
+  return mapMeeting(row);
 }
 
 export async function updateMeeting(
-  _id: string,
-  _patch: Partial<
+  id: string,
+  patch: Partial<
     Omit<Meeting, "id" | "createdAt" | "updatedAt" | "createdBy">
   >,
-): Promise<Meeting> {
-  throw new Error("meetings.updateMeeting is not implemented.");
+): Promise<Meeting | null> {
+  const existing = await findMeetingById(id);
+  if (!existing) return null;
+
+  const next = {
+    termId: patch.termId ?? existing.termId,
+    title: patch.title ?? existing.title,
+    tag: patch.tag === undefined ? existing.tag : patch.tag,
+    startsAt: patch.startsAt ?? existing.startsAt,
+    endsAt: patch.endsAt ?? existing.endsAt,
+    location: patch.location === undefined ? existing.location : patch.location,
+    description:
+      patch.description === undefined ? existing.description : patch.description,
+    flyerUrl: patch.flyerUrl === undefined ? existing.flyerUrl : patch.flyerUrl,
+    stampImageUrl:
+      patch.stampImageUrl === undefined
+        ? existing.stampImageUrl
+        : patch.stampImageUrl,
+    onPassport: patch.onPassport ?? existing.onPassport,
+  };
+
+  const sql = getDb();
+  const rows = (await sql`
+    UPDATE public.meetings
+    SET
+      term_id = ${next.termId},
+      title = ${next.title},
+      tag = ${next.tag},
+      starts_at = ${next.startsAt.toISOString()},
+      ends_at = ${next.endsAt.toISOString()},
+      location = ${next.location},
+      description = ${next.description},
+      flyer_url = ${next.flyerUrl},
+      stamp_image_url = ${next.stampImageUrl},
+      on_passport = ${next.onPassport},
+      updated_at = now()
+    WHERE id = ${id}
+    RETURNING *
+  `) as MeetingRow[];
+
+  const row = rows[0];
+  return row ? mapMeeting(row) : null;
 }

@@ -62,6 +62,56 @@ export async function findUserImage(userId: string): Promise<string | null> {
   return rows[0]?.image ?? null;
 }
 
+export type SignedInMember = {
+  userId: string;
+  email: string;
+  name: string | null;
+  ucinetid: string | null;
+};
+
+/**
+ * Members who have signed in at least once (profile row exists).
+ * Search matches name, email, or UCInetID.
+ */
+export async function searchSignedInMembers(
+  query: string,
+  limit = 20,
+): Promise<SignedInMember[]> {
+  const sql = getDb();
+  const trimmed = query.trim().toLowerCase();
+  const pattern = trimmed ? `%${trimmed}%` : "%";
+  const cap = Math.min(Math.max(limit, 1), 50);
+
+  const rows = (await sql`
+    SELECT
+      p.user_id,
+      p.ucinetid,
+      u.email,
+      u.name
+    FROM public.profiles p
+    JOIN neon_auth."user" u ON u.id = p.user_id
+    WHERE
+      ${trimmed} = ''
+      OR lower(u.email) LIKE ${pattern}
+      OR lower(coalesce(u.name, '')) LIKE ${pattern}
+      OR lower(coalesce(p.ucinetid, '')) LIKE ${pattern}
+    ORDER BY u.name NULLS LAST, u.email ASC
+    LIMIT ${cap}
+  `) as Array<{
+    user_id: string;
+    ucinetid: string | null;
+    email: string;
+    name: string | null;
+  }>;
+
+  return rows.map((row) => ({
+    userId: row.user_id,
+    email: row.email,
+    name: row.name,
+    ucinetid: row.ucinetid,
+  }));
+}
+
 /** Create profile row when a neon_auth user first hits the app. */
 export async function ensureProfile(input: {
   userId: string;

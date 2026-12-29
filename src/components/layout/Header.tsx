@@ -6,6 +6,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import AuthNav from "@/components/auth/AuthNav";
+import { authClient } from "@/lib/auth/client";
 
 export default function Header() {
   const [indicatorStyle, setIndicatorStyle] = useState({
@@ -20,16 +21,20 @@ export default function Header() {
   const linkRefs = useRef<{ [key: string]: HTMLAnchorElement | null }>({});
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const { data: session } = authClient.useSession();
+  const isSignedIn = Boolean(session?.user);
 
   const links = [
     { name: "About", path: "/about" },
     { name: "Events", path: "/events" },
     { name: "Projects", path: "/projects" },
     { name: "Contact", path: "/contact" },
+    ...(isSignedIn ? [{ name: "Account", path: "/account" }] : []),
   ];
 
   const activeLink =
-    links.find((link) => pathname === link.path)?.name || "About";
+    links.find((link) => pathname === link.path)?.name ||
+    (pathname === "/account" ? "Account" : "About");
 
   const updateIndicatorPosition = useCallback(() => {
     const activeElement = linkRefs.current[activeLink];
@@ -148,7 +153,11 @@ export default function Header() {
           </motion.div>
         </Link>
 
-        <div className="hidden md:flex items-center justify-center gap-1.5 sm:gap-3 md:gap-4 lg:gap-6 bg-[#363636] h-full rounded-3xl p-0.5 sm:p-1 md:p-1.5 relative px-0.5 sm:px-1 md:px-1.5">
+        <div
+          className={`hidden md:flex items-center justify-center gap-1.5 sm:gap-3 ${
+            isSignedIn ? "md:gap-2" : "md:gap-4"
+          } lg:gap-6 bg-[#363636] h-full rounded-3xl p-0.5 sm:p-1 md:p-1.5 relative px-0.5 sm:px-1 md:px-1.5`}
+        >
           {!isHome && (
             <motion.div
               className="absolute h-5 sm:h-6 md:h-7 bg-[#D9D9D9] rounded-full top-1/2"
@@ -171,7 +180,9 @@ export default function Header() {
               onClick={() => {
                 setHasInteracted(true);
               }}
-              className={`relative z-10 flex justify-center items-center px-1.5 sm:px-3 md:px-4 lg:px-5 py-0.5 sm:py-1 md:py-1.5 rounded-full transition-colors duration-500 text-xs sm:text-sm ${
+              className={`relative z-10 flex justify-center items-center px-1.5 sm:px-3 ${
+                isSignedIn ? "md:px-3" : "md:px-4"
+              } lg:px-5 py-0.5 sm:py-1 md:py-1.5 rounded-full transition-colors duration-500 text-xs sm:text-sm ${
                 isHome
                   ? "text-white"
                   : activeLink === link.name

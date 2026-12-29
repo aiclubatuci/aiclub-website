@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Artwork from "@/components/passport/Artwork";
 import { assets } from "@/components/passport/assets";
-import { pad } from "@/components/passport/format";
-import Leaf, { mono, Rule, serif } from "@/components/passport/Leaf";
+import Leaf, { labelStyle, Rule, serif } from "@/components/passport/Leaf";
 import type { PassportMember } from "@/types";
 
-const fieldLabel = `${mono} text-[9px] leading-3 tracking-[1.15px]`;
+const fieldLabel = `${labelStyle} text-[9px] leading-3`;
 
 /** Google serves avatars at 96px by default; request a sharper copy. */
 function portraitSrc(url: string): string {
@@ -24,6 +23,7 @@ function initials(name: string): string {
 type Props = {
   member: PassportMember;
   attended: number;
+  happened: number;
   termLabel: string;
   className?: string;
 };
@@ -31,13 +31,14 @@ type Props = {
 export default function IdentityLeaf({
   member,
   attended,
+  happened,
   termLabel,
   className,
 }: Props) {
   return (
     <Leaf page={1} kind="identity" label="MEMBER RECORD" className={className}>
       <div className="mt-[30px] flex items-start gap-[7px] spread:gap-[9px]">
-        <div className="relative size-[22px] shrink-0 overflow-clip spread:size-[27px]">
+        <div className="relative size-[22px] shrink-0 overflow-clip text-passport-accent spread:size-[27px]">
           <div className="spread:hidden">
             <Artwork asset={assets.compassMobile} />
           </div>
@@ -46,7 +47,7 @@ export default function IdentityLeaf({
           </div>
         </div>
         <p
-          className={`${mono} mt-[5px] text-[10px] leading-[13px] tracking-[1.6px] spread:mt-[7px] spread:text-[11px] spread:leading-[14px]`}
+          className={`${labelStyle} mt-[5px] text-[10px] leading-[13px] spread:mt-[7px] spread:text-[11px] spread:leading-[14px]`}
         >
           AI AT UCI
         </p>
@@ -58,7 +59,7 @@ export default function IdentityLeaf({
         Member Passport
       </h2>
       <p
-        className={`${mono} mt-[5px] text-[10px] leading-[13px] tracking-[1.65px] spread:mt-[2px]`}
+        className={`${labelStyle} mt-[5px] text-[10px] leading-[13px] spread:mt-[2px]`}
       >
         MEMBER IDENTIFICATION
       </p>
@@ -66,7 +67,7 @@ export default function IdentityLeaf({
       <Rule className="mt-[11px] spread:mt-[13px]" />
 
       <div className="mt-4 flex gap-[14px] spread:mt-[18px] spread:gap-[23px]">
-        <div className="h-[124px] w-[100px] shrink-0 rounded-md border border-[#7994a3] p-[3px] spread:h-[171px] spread:w-[139px]">
+        <div className="h-[124px] w-[100px] shrink-0 rounded-md border border-white/[0.14] p-[3px] spread:h-[171px] spread:w-[139px]">
           {member.imageUrl ? (
             <Image
               src={portraitSrc(member.imageUrl)}
@@ -79,7 +80,7 @@ export default function IdentityLeaf({
             />
           ) : (
             <div
-              className={`${serif} flex size-full items-center justify-center rounded bg-passport-badge text-3xl`}
+              className={`${serif} flex size-full items-center justify-center rounded bg-passport-page text-3xl`}
             >
               {initials(member.name)}
             </div>
@@ -95,10 +96,12 @@ export default function IdentityLeaf({
             {member.name}
           </dd>
 
-          <dt className={`${fieldLabel} mt-1 spread:-mt-px`}>UNIVERSITY EMAIL</dt>
+          <dt className={`${fieldLabel} mt-1 spread:-mt-px`}>
+            UNIVERSITY EMAIL
+          </dt>
           <dd
             title={member.email}
-            className="mt-[2px] truncate text-[11px] leading-[13px] font-semibold text-passport-ink spread:text-sm spread:leading-[17px]"
+            className="mt-[2px] truncate text-[11px] leading-[13px] font-medium text-white/90 spread:text-sm spread:leading-[17px]"
           >
             {member.email}
           </dd>
@@ -106,38 +109,32 @@ export default function IdentityLeaf({
           <dt className={`${fieldLabel} mt-[13px] spread:mt-6`}>
             MEMBERSHIP STATUS
           </dt>
-          <dd className="mt-[3px] flex h-[22px] w-[98px] items-start gap-1 rounded-full bg-passport-badge pt-1 pl-[7px] spread:mt-[5px]">
+          <dd className="mt-[3px] flex h-[22px] w-[98px] items-start gap-1 rounded-full border border-passport-accent/45 bg-passport-accent/10 pt-[3px] pl-1.5 text-passport-accent spread:mt-[5px]">
             <span className="relative size-[13px] shrink-0 overflow-clip">
               <Artwork asset={assets.check} />
             </span>
-            <span className="text-[10px] leading-3 font-semibold whitespace-nowrap text-passport-badge-ink">
+            <span className="text-[10px] leading-3 font-medium whitespace-nowrap text-passport-accent-light">
               Active member
             </span>
           </dd>
         </dl>
       </div>
 
-      <p className={`${mono} mt-2 text-[8px] leading-[10px] tracking-[0.75px]`}>
-        GOOGLE PROFILE
-      </p>
-
       <Rule className="mt-[25px] spread:mt-4" />
 
-      <div className="mt-[10px] flex items-start">
+      <div className="mt-[10px] flex items-start gap-[15px]">
         <p
-          className={`${serif} min-w-16 shrink-0 text-4xl leading-[48px] spread:min-w-[76px] spread:text-[43px] spread:leading-[57px]`}
+          className={`${serif} shrink-0 text-4xl leading-[48px] whitespace-nowrap spread:text-[43px] spread:leading-[57px]`}
         >
-          {pad(attended)}
+          {`${attended} / ${happened}`}
         </p>
         <div className="mt-[15px]">
           <p
-            className={`${mono} text-[10px] leading-[13px] tracking-[1.1px] text-passport-ink`}
+            className={`${labelStyle} text-[10px] leading-[13px] text-passport-ink`}
           >
             MEETINGS ATTENDED
           </p>
-          <p
-            className={`${mono} mt-[3px] text-[9px] leading-3 tracking-[0.9px] uppercase`}
-          >
+          <p className={`${labelStyle} mt-[3px] text-[9px] leading-3`}>
             {termLabel}
           </p>
         </div>

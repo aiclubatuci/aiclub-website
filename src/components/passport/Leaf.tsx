@@ -3,8 +3,8 @@ import Artwork from "@/components/passport/Artwork";
 import { assets } from "@/components/passport/assets";
 import { pad } from "@/components/passport/format";
 
-export const mono = "font-mono font-medium whitespace-pre";
-export const serif = "font-serif font-semibold text-passport-ink";
+export const labelStyle = "uppercase tracking-[0.12em] whitespace-pre";
+export const serif = "font-serif font-normal text-passport-ink";
 
 export function Rule({ className = "" }: { className?: string }) {
   return <div className={`h-px w-full shrink-0 bg-passport-rule ${className}`} />;
@@ -29,12 +29,12 @@ export default function Leaf({ page, kind, label, className = "", children }: Pr
         identity ? "bg-passport-paper" : "bg-passport-page"
       } ${left ? "spread:rounded-r-none" : "spread:rounded-l-none"} ${className}`}
     >
-      <div className="absolute inset-0" aria-hidden="true">
+      <div className="absolute inset-0 text-passport-accent" aria-hidden="true">
         <div className="spread:hidden">
-          <Artwork asset={assets.paperGrainMobile} eager />
+          <Artwork asset={assets.paperGrainMobile} className="text-white/60" />
         </div>
         <div className="hidden spread:block">
-          <Artwork asset={assets.paperGrain} eager />
+          <Artwork asset={assets.paperGrain} className="text-white/60" />
         </div>
 
         <div className="absolute bottom-[13px] left-[17px] h-[146px] w-[316px] overflow-clip spread:w-[482px]">
@@ -58,8 +58,8 @@ export default function Leaf({ page, kind, label, className = "", children }: Pr
           </div>
         )}
 
-        <div className="absolute inset-3 rounded-[10px] border border-[#a6b7bf]" />
-        <div className="absolute inset-4 rounded-lg border border-[#c5d0d4]" />
+        <div className="absolute inset-3 rounded-[10px] border border-white/[0.14]" />
+        <div className="absolute inset-4 rounded-lg border border-white/[0.06]" />
       </div>
 
       <div className="relative flex h-full flex-col px-[27px] spread:px-[39px]">
@@ -69,11 +69,11 @@ export default function Leaf({ page, kind, label, className = "", children }: Pr
       <footer className="absolute inset-x-[26px] top-[444px] spread:inset-x-[38px] spread:top-[469px]">
         <Rule />
         <div className="mt-[7px] flex items-start justify-between">
-          <p className={`${mono} mt-[2px] text-[9px] leading-3 tracking-[1px]`}>
+          <p className={`${labelStyle} mt-[2px] text-[9px] leading-3`}>
             {`AI  /  ${label}`}
           </p>
           <p
-            className={`${mono} w-6 text-right text-xs leading-4 tracking-[0.8px] text-passport-ink`}
+            className={`${labelStyle} w-6 text-right text-xs leading-4 text-passport-ink`}
           >
             {pad(page)}
           </p>

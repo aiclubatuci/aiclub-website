@@ -35,14 +35,17 @@ async function AccountDetails() {
       imageUrl,
     },
     termLabel: term.label,
-    stamps: slots
-      .filter((slot) => slot.state === "attended")
-      .map(({ meeting }) => ({
-        id: meeting.id,
-        title: meeting.title,
-        startsAt: meeting.startsAt.toISOString(),
-        imageUrl: meeting.stampImageUrl,
-      })),
+    stamps: slots.map(({ meeting, state, checkIn }) => ({
+      id: meeting.id,
+      title: meeting.title,
+      startsAt: meeting.startsAt.toISOString(),
+      endsAt: meeting.endsAt.toISOString(),
+      location: meeting.location,
+      description: meeting.description,
+      imageUrl: meeting.stampImageUrl,
+      state,
+      checkedInAt: checkIn?.checkedInAt.toISOString() ?? null,
+    })),
   };
 
   return (

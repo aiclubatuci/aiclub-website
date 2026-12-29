@@ -1,12 +1,12 @@
 import Artwork from "@/components/passport/Artwork";
 import { assets, type PassportAsset } from "@/components/passport/assets";
 import { pad } from "@/components/passport/format";
-import { mono } from "@/components/passport/Leaf";
+import { labelStyle } from "@/components/passport/Leaf";
 
 const button =
-  "flex h-11 w-[110px] shrink-0 items-center justify-center gap-[5px] overflow-clip rounded-[9px] text-xs leading-[15px] font-semibold whitespace-nowrap transition-colors duration-300 spread:w-[150px] spread:gap-2 spread:text-[13px] spread:leading-4";
+  "flex h-11 w-[110px] shrink-0 items-center justify-center gap-[5px] overflow-clip rounded-lg text-xs leading-[15px] font-medium whitespace-nowrap transition-colors duration-300 spread:w-[150px] spread:gap-2 spread:text-[13px] spread:leading-4";
 const disabled =
-  "cursor-not-allowed border border-[#363636] bg-[#1f1f1f] text-[#979797]";
+  "cursor-not-allowed border border-[#363636] bg-[#1f1f1f] text-white/40";
 
 function Arrow({
   mobile,
@@ -110,12 +110,12 @@ function Controls({
 
       <div
         aria-live="polite"
-        className={`${mono} flex h-11 w-[89px] shrink-0 flex-col items-center justify-center gap-[2px] spread:w-[170px]`}
+        className={`${labelStyle} flex h-11 w-[89px] shrink-0 flex-col items-center justify-center gap-[2px] spread:w-[170px]`}
       >
-        <span className="text-[9px] leading-3 tracking-[1.4px] text-[#b5b5b5]">
+        <span className="text-[9px] leading-3 text-white/55">
           PAGES
         </span>
-        <span className="text-xs leading-4 tracking-[0.5px] text-[#f0f0f0] spread:text-sm spread:leading-[18px]">
+        <span className="text-xs leading-4 text-white spread:text-sm spread:leading-[18px]">
           {label}
         </span>
       </div>
@@ -126,7 +126,7 @@ function Controls({
         disabled={!canNext}
         className={`${button} ${
           canNext
-            ? "cursor-pointer bg-[#4a8fd4] text-[#101b26] hover:bg-[#3d7ab8]"
+            ? "cursor-pointer bg-[#4a8fd4] text-white hover:bg-[#3d7ab8]"
             : disabled
         }`}
       >

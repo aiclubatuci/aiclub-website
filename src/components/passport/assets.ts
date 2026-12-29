@@ -51,7 +51,7 @@ export const assets = {
   nextDisabledMobile: asset("next-disabled-mobile", 14, 14),
 };
 
-/** Stamp icons in booklet order; each is inked to match its slot color. */
+/** Stamp icons in booklet order. */
 export const stampIcons: PassportAsset[] = [
   asset("stamp-flag", 17.2396, 21.8681, 4.4, 1.854),
   asset("stamp-map", 20.3646, 20.3646, 2.317, 2.317),
@@ -65,11 +65,6 @@ export const stampIcons: PassportAsset[] = [
   asset("stamp-sun", 22.4479, 22.4479, 1.274, 1.274),
 ];
 
-/** Pick an icon whose ink matches the slot (0–3) on the page. */
 export function stampIconFor(index: number): PassportAsset {
-  if (index < stampIcons.length) return stampIcons[index];
-  const slot = index % 4;
-  const page = Math.floor(index / 4);
-  const matching = stampIcons.filter((_, i) => i % 4 === slot);
-  return matching[page % matching.length];
+  return stampIcons[index % stampIcons.length];
 }

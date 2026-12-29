@@ -23,6 +23,29 @@ export default function Header() {
   const isHome = pathname === "/";
   const { data: session } = authClient.useSession();
   const isSignedIn = Boolean(session?.user);
+  const [isOfficer, setIsOfficer] = useState(false);
+
+  useEffect(() => {
+    if (!isSignedIn) {
+      setIsOfficer(false);
+      return;
+    }
+
+    let cancelled = false;
+    fetch("/api/me")
+      .then(async (response) => {
+        if (!response.ok) return;
+        const body = (await response.json()) as { isOfficer?: boolean };
+        if (!cancelled) setIsOfficer(Boolean(body.isOfficer));
+      })
+      .catch(() => {
+        if (!cancelled) setIsOfficer(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isSignedIn]);
 
   const links = [
     { name: "About", path: "/about" },
@@ -30,11 +53,16 @@ export default function Header() {
     { name: "Projects", path: "/projects" },
     { name: "Contact", path: "/contact" },
     ...(isSignedIn ? [{ name: "Account", path: "/account" }] : []),
+    ...(isOfficer ? [{ name: "Officer", path: "/officer" }] : []),
   ];
 
   const activeLink =
     links.find((link) => pathname === link.path)?.name ||
-    (pathname === "/account" ? "Account" : "About");
+    (pathname.startsWith("/officer")
+      ? "Officer"
+      : pathname === "/account"
+        ? "Account"
+        : "About");
 
   const updateIndicatorPosition = useCallback(() => {
     const activeElement = linkRefs.current[activeLink];

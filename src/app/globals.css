@@ -11,18 +11,16 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* Passport booklet palette, matched to the engraved artwork. */
 @theme {
-  --color-passport-ink: #142c42;
-  --color-passport-muted: #435b6d;
-  --color-passport-rule: #aebec5;
-  --color-passport-paper: #e5ecee;
-  --color-passport-page: #edf0ef;
-  --color-passport-badge: #d1dfe8;
-  --color-passport-badge-ink: #264c69;
+  --color-passport-ink: #ffffff;
+  --color-passport-muted: rgb(255 255 255 / 0.55);
+  --color-passport-rule: rgb(255 255 255 / 0.12);
+  --color-passport-paper: #282828;
+  --color-passport-page: #1f1f1f;
+  --color-passport-accent: #4a8fd4;
+  --color-passport-accent-light: #70a9e3;
 }
 
-/* Wide enough for the two-page passport spread. */
 @custom-variant spread (@media (min-width: 1080px));
 
 @media (prefers-color-scheme: dark) {
